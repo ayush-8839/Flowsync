@@ -249,7 +249,7 @@ export default function LoginPage() {
           initial={{ opacity: 0, y: 20 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.8 }}
-          className="relative z-10 glass-card p-8 rounded-3xl max-w-md w-full shadow-2xl border border-white/10"
+          className="relative z-10 bg-charcoal/90 backdrop-blur-md p-8 rounded-3xl max-w-md w-full shadow-2xl border border-white/10"
         >
           <div className="flex items-center mb-6">
             <div className="w-10 h-10 rounded-full bg-primary flex items-center justify-center text-white font-bold mr-4">

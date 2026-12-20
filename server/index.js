@@ -25,19 +25,23 @@ const app = express();
 const server = http.createServer(app);
 
 // Socket.io setup
-const allowedOrigins = [
-  "http://localhost:3000",
-  "https://flowsync-peach-five.vercel.app",
-];
+const allowedOrigins = new Set(
+  (process.env.CLIENT_URL || 'http://localhost:3000')
+    .split(',')
+    .map((origin) => origin.trim().replace(/\/+$/, ''))
+    .filter(Boolean)
+);
+
+const corsOrigin = (origin, callback) => {
+  if (!origin || allowedOrigins.has(origin)) {
+    callback(null, true);
+  } else {
+    callback(new Error('Origin is not allowed by CORS'));
+  }
+};
 
 const corsOptions = {
-  origin: function (origin, callback) {
-    if (!origin || origin.endsWith(".vercel.app") || allowedOrigins.includes(origin)) {
-      callback(null, true);
-    } else {
-      callback(new Error("Not allowed by CORS: " + origin));
-    }
-  },
+  origin: corsOrigin,
   credentials: true,
 };
 
@@ -46,21 +50,12 @@ app.options(/.*/, cors(corsOptions));
 
 const io = new Server(server, {
   cors: {
-    origin: function (origin, callback) {
-      if (!origin || origin.endsWith(".vercel.app") || allowedOrigins.includes(origin)) {
-        callback(null, true);
-      } else {
-        callback(new Error("Socket CORS blocked: " + origin));
-      }
-    },
+    ...corsOptions,
     methods: ["GET", "POST", "PUT", "PATCH", "DELETE"],
-    credentials: true,
   },
 });
 
 // Middleware
-app.use(cors(corsOptions));
-app.options(/.*/, cors(corsOptions));
 app.use(express.json());
 app.use(express.urlencoded({ extended: true }));
 app.use(cookieParser());

@@ -175,7 +175,7 @@ export default function SignupPage() {
           initial={{ opacity: 0, scale: 0.9 }}
           animate={{ opacity: 1, scale: 1 }}
           transition={{ duration: 0.8 }}
-          className="relative z-10 glass-card p-10 rounded-3xl max-w-lg w-full shadow-2xl text-center border border-white/10 text-white"
+          className="relative z-10 bg-charcoal/90 backdrop-blur-md p-10 rounded-3xl max-w-lg w-full shadow-2xl text-center border border-white/10 text-white"
         >
           <Zap className="w-12 h-12 mx-auto mb-6 fill-mint text-mint" />
           <h2 className="text-2xl font-bold mb-4">Join thousands of teams</h2>

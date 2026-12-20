@@ -1,557 +1,122 @@
-<div align="center">
+# FlowSync
 
-# 🚀 FlowSync
+FlowSync is a full-stack project and task management app for organizing team work. It includes a Next.js frontend, an Express API, MongoDB persistence, and Socket.IO events.
 
-### A Modern Project Management & Team Collaboration Platform
+> **Portfolio repository:** maintained by [Ayush Sharma](https://github.com/ayush-8839). This is a continuation of the original [FlowSync project by Saumya Agrahari](https://github.com/saumya3005/flowsync); original attribution and the MIT license are retained.
 
-<p>
-  <img src="https://readme-typing-svg.herokuapp.com?font=Poppins&size=26&duration=2800&pause=900&color=635BFF&center=true&vCenter=true&width=900&lines=Manage+Projects+Smarter.;Track+Tasks+Faster.;Collaborate+in+Real-Time.;Built+for+Modern+Teams." />
-</p>
+## Features
 
-<p>
-  <img src="https://img.shields.io/badge/Frontend-Next.js-black?style=for-the-badge&logo=next.js" />
-  <img src="https://img.shields.io/badge/Backend-Node.js+Express-339933?style=for-the-badge&logo=node.js&logoColor=white" />
-  <img src="https://img.shields.io/badge/Database-MongoDB-47A248?style=for-the-badge&logo=mongodb&logoColor=white" />
-  <img src="https://img.shields.io/badge/Realtime-Socket.io-010101?style=for-the-badge&logo=socket.io" />
-  <img src="https://img.shields.io/badge/Auth-JWT-FF6B6B?style=for-the-badge" />
-</p>
+- JWT-based account signup and login
+- Project creation and management
+- Tasks with status, priority, due date, labels, and assignees
+- Task comments and notifications
+- Team member directory and invitations
+- Socket.IO events for project, task, and notification updates
+- Meeting rooms with signaling events
+- Profile, avatar, password, notification, and theme settings
 
-<p>
-  <a href="https://flowsync-peach-five.vercel.app">
-    <img src="https://img.shields.io/badge/Live_Demo-Open_App-635BFF?style=for-the-badge&logo=vercel&logoColor=white" />
-  </a>
-  <a href="https://flowsync-lc3f.onrender.com/api/health">
-    <img src="https://img.shields.io/badge/API-Healthy-00C2A8?style=for-the-badge" />
-  </a>
-</p>
+Email and SMS delivery are not configured by default. Meeting signaling is present, but production WebRTC behavior still needs testing with real users and network conditions.
 
-</div>
+## Tech Stack
 
----
+- **Frontend:** Next.js 16, React 19, Tailwind CSS 4
+- **Backend:** Node.js, Express 5, Mongoose, Socket.IO
+- **Database:** MongoDB
+- **Authentication:** JWT and bcrypt
 
-## ✨ About FlowSync
+## Run Locally
 
-**FlowSync** is a full-stack SaaS-style project management platform built for teams, developers, students, and project collaborators.
+### Requirements
 
-It combines the productivity of **Trello**, the structure of **Asana**, the speed of **Linear**, and collaboration features inspired by **Google Meet**.
+- Node.js 22.x
+- npm
+- A MongoDB connection string (MongoDB Atlas works)
 
-With FlowSync, users can manage projects, create tasks, invite members, track progress, collaborate in real time, and organize work inside a modern dashboard.
+### Install
 
----
-
-## 🌐 Live Links
-
-| Type | Link |
-|---|---|
-| 🚀 Frontend | https://flowsync-peach-five.vercel.app |
-| ⚙️ Backend Health | https://flowsync-lc3f.onrender.com/api/health |
-| 🗄️ Database | MongoDB Atlas |
-| ☁️ Frontend Deploy | Vercel |
-| ☁️ Backend Deploy | Render |
-
----
-
-## 🎯 Core Highlights
-
-- 🔐 Secure authentication with JWT
-- 📊 Dynamic dashboard with real data
-- 📁 Project creation, editing, deletion
-- ✅ Task creation, editing, assignment, deletion
-- 👥 Team member management
-- 📩 Invite member structure
-- 🔔 Notification system structure
-- 🎥 Meeting room and WebRTC signaling structure
-- ⚡ Real-time updates using Socket.io
-- 🎨 Premium SaaS-style UI
-- 📱 Responsive layout for desktop and mobile
-- ☁️ Deployed with Vercel + Render + MongoDB Atlas
-
----
-
-## 🧩 Feature Overview
-
-<table>
-<tr>
-<td width="50%">
-
-### 📊 Dashboard
-- User-specific dashboard
-- Total projects
-- Active tasks
-- Completed tasks
-- Overdue tasks
-- Recent projects
-- Recent tasks
-
-</td>
-<td width="50%">
-
-### 📁 Projects
-- Create projects
-- Edit projects
-- Delete projects
-- Project owner
-- Project members
-- Priority and due dates
-- Member roles
-
-</td>
-</tr>
-
-<tr>
-<td width="50%">
-
-### ✅ Tasks
-- Create tasks
-- Edit tasks
-- Delete tasks
-- Assign tasks
-- Task priority
-- Task status
-- Labels and deadlines
-
-</td>
-<td width="50%">
-
-### 👥 Team
-- View team members
-- Invite members
-- Role-based structure
-- User avatars
-- Email-based member flow
-- Online status structure
-
-</td>
-</tr>
-
-<tr>
-<td width="50%">
-
-### 🎥 Meetings
-- Meeting rooms
-- Room ID structure
-- Join meeting flow
-- Socket.io signaling
-- WebRTC-ready architecture
-- Mic/camera control structure
-
-</td>
-<td width="50%">
-
-### 🔔 Notifications
-- User-specific notifications
-- Project invite alerts
-- Task update alerts
-- Real-time notification structure
-- Read/unread flow structure
-
-</td>
-</tr>
-</table>
-
----
-
-## 🛠️ Tech Stack
-
-### Frontend
-
-<p>
-  <img src="https://skillicons.dev/icons?i=nextjs,react,tailwind,js" />
-</p>
-
-- Next.js
-- React
-- Tailwind CSS
-- Framer Motion
-- Axios
-- Context API
-- Lucide React
-
-### Backend
-
-<p>
-  <img src="https://skillicons.dev/icons?i=nodejs,express,mongodb" />
-</p>
-
-- Node.js
-- Express.js
-- MongoDB
-- Mongoose
-- JWT Authentication
-- bcrypt.js
-- Socket.io
-- Cookie Parser
-- dotenv
-
-### Deployment
-
-<p>
-  <img src="https://skillicons.dev/icons?i=vercel" />
-</p>
-
-- Vercel
-- Render
-- MongoDB Atlas
-
----
-
-## 🏗️ Architecture
-
-```txt
-┌───────────────────────────────┐
-│           User Browser         │
-└───────────────┬───────────────┘
-                │
-                ▼
-┌───────────────────────────────┐
-│       Next.js Frontend         │
-│  Pages • Components • Context  │
-└───────────────┬───────────────┘
-                │ Axios / Socket.io
-                ▼
-┌───────────────────────────────┐
-│      Express.js Backend        │
-│ Routes • Controllers • Models  │
-└───────────────┬───────────────┘
-                │
-                ▼
-┌───────────────────────────────┐
-│         MongoDB Atlas          │
-│ Users • Projects • Tasks       │
-│ Comments • Meetings • Alerts   │
-└───────────────────────────────┘
+```powershell
+git clone https://github.com/ayush-8839/Flowsync.git
+Set-Location Flowsync
+npm ci
+Set-Location server
+npm ci
+Set-Location ..
+Copy-Item server\.env.example server\.env
+Copy-Item .env.example .env
 ```
 
----
+Set `MONGO_URI` in `server/.env` to your own MongoDB connection string and replace `JWT_SECRET` with a unique random value. For Atlas, allow access from your development machine in **Network Access**. Never commit `.env` files or share database credentials.
 
-## 📂 Folder Structure
+### Start the API
 
-```txt
-flowsync/
-│
-├── src/
-│   ├── app/
-│   │   ├── dashboard/
-│   │   ├── projects/
-│   │   ├── tasks/
-│   │   ├── team/
-│   │   ├── meetings/
-│   │   ├── notifications/
-│   │   ├── settings/
-│   │   ├── login/
-│   │   └── signup/
-│   │
-│   ├── components/
-│   │   ├── layout/
-│   │   ├── modals/
-│   │   └── ui/
-│   │
-│   ├── context/
-│   ├── lib/
-│   └── utils/
-│
-├── server/
-│   ├── config/
-│   ├── controllers/
-│   ├── middleware/
-│   ├── models/
-│   ├── routes/
-│   ├── utils/
-│   └── index.js
-│
-├── package.json
-└── README.md
-```
+In one terminal:
 
----
-
-## ⚙️ Installation & Setup
-
-### 1. Clone the Repository
-
-```bash
-git clone https://github.com/saumya3005/flowsync.git
-cd flowsync
-```
-
-### 2. Install Frontend Dependencies
-
-```bash
-npm install
-```
-
-### 3. Install Backend Dependencies
-
-```bash
-cd server
-npm install
-```
-
----
-
-## 🔐 Environment Variables
-
-Create a `.env` file inside the `server` folder:
-
-```env
-PORT=5001
-MONGO_URI=your_mongodb_connection_string
-JWT_SECRET=your_jwt_secret
-CLIENT_URL=http://localhost:3000
-NODE_ENV=development
-```
-
-For frontend deployment, add these variables in Vercel:
-
-```env
-NEXT_PUBLIC_API_URL=https://your-render-backend-url.onrender.com/api
-NEXT_PUBLIC_SOCKET_URL=https://your-render-backend-url.onrender.com
-```
-
----
-
-## ▶️ Run Locally
-
-### Start Backend
-
-```bash
-cd server
+```powershell
+Set-Location server
 npm run dev
 ```
 
-Backend runs on:
+The API listens on `http://localhost:5001`; check `http://localhost:5001/api/health`.
 
-```txt
-http://localhost:5001
-```
+### Start the frontend
 
-### Start Frontend
+In a second terminal from the repository root:
 
-Open a new terminal:
-
-```bash
-cd flowsync
+```powershell
 npm run dev
 ```
 
-Frontend runs on:
+Open `http://localhost:3000`.
 
-```txt
-http://localhost:3000
-```
+## Deployment
 
----
+The suggested free-tier setup is **Vercel (frontend) + Render (API) + MongoDB Atlas (database)**. Free-tier limits and availability can change.
 
-## 🔗 API Routes
+### API on Render
 
-### Authentication
+1. Import this repository into Render as a Blueprint using the included `render.yaml`.
+2. Provide `MONGO_URI` for your Atlas database.
+3. Set `CLIENT_URL` to the exact Vercel frontend origin, such as `https://your-app.vercel.app`.
+4. Render generates `JWT_SECRET` and supplies `PORT`.
+5. After deploy, verify `https://<render-service>.onrender.com/api/health`.
 
-```http
-POST   /api/auth/signup
-POST   /api/auth/login
-POST   /api/auth/logout
-GET    /api/auth/me
-```
+The Blueprint uses `server` as its root directory, `npm ci` to install dependencies, and `npm start` to run the API.
 
-### Users
+### Frontend on Vercel
 
-```http
-GET    /api/users
-GET    /api/users/:id
-PUT    /api/users/profile
-PUT    /api/users/avatar
-PUT    /api/users/password
-PUT    /api/users/preferences
-```
+1. Import the same repository into Vercel with the repository root as the project root.
+2. Set `NEXT_PUBLIC_API_URL` to `https://<render-service>.onrender.com/api`.
+3. Set `NEXT_PUBLIC_SOCKET_URL` to `https://<render-service>.onrender.com`.
+4. Deploy or redeploy after setting the environment variables.
 
-### Projects
+If you use Vercel preview deployments, add each required preview origin to Render's `CLIENT_URL`, separated by commas. Render free services may sleep while idle, so the first request can take longer. For Atlas, prefer allowing the backend's outbound IPs rather than opening database access to every IP.
 
-```http
-GET    /api/projects
-POST   /api/projects
-GET    /api/projects/:id
-PUT    /api/projects/:id
-DELETE /api/projects/:id
-POST   /api/projects/:id/invite
-POST   /api/projects/:id/members
-DELETE /api/projects/:id/members/:userId
-```
+## Environment Variables
 
-### Tasks
+| Variable | Where | Purpose |
+|---|---|---|
+| `MONGO_URI` | API | MongoDB connection string |
+| `JWT_SECRET` | API | Secret used to sign auth tokens |
+| `CLIENT_URL` | API | Allowed frontend origin(s), comma-separated |
+| `PORT` | API | HTTP port; Render provides this in production |
+| `NODE_ENV` | API | `development` locally, `production` when deployed |
+| `NEXT_PUBLIC_API_URL` | Frontend | API base URL, including `/api` |
+| `NEXT_PUBLIC_SOCKET_URL` | Frontend | Socket.IO server origin |
+
+Use the provided `.env.example` files as templates. Do not put real credentials in source control or in public issue reports.
+
+## API Health
 
 ```http
-GET    /api/tasks
-POST   /api/tasks
-GET    /api/tasks/:id
-PUT    /api/tasks/:id
-DELETE /api/tasks/:id
-PATCH  /api/tasks/:id/status
-POST   /api/tasks/:id/checklist
-PATCH  /api/tasks/:id/checklist/:itemId
+GET /api/health
 ```
 
-### Notifications
+## Known Limitations
 
-```http
-GET    /api/notifications
-PATCH  /api/notifications/:id/read
-PATCH  /api/notifications/read-all
-```
+- Email/SMS providers and real email delivery need to be configured and implemented.
+- The repository does not yet include an automated test suite.
+- The meeting feature's signaling flow needs end-to-end testing before production use.
 
-### Meetings
+## License and Attribution
 
-```http
-POST   /api/meetings
-GET    /api/meetings
-GET    /api/meetings/:roomId
-POST   /api/meetings/:roomId/join
-```
-
----
-
-## 🧠 What I Learned
-
-While building FlowSync, I worked on
-
-- JWT authentication
-- MongoDB data modeling
-- REST API design
-- Real-time Socket.io events
-- Project and task CRUD operations
-- Deployment using Vercel and Render
-- CORS handling in production
-- SaaS dashboard UI/UX design
-- Context-based state management
-
-## 🚀 Latest Update
-
-Improved project documentation
-
-## 🖼️ Screenshots
-
-> Add your screenshots inside a folder like `public/screenshots/` and update the image paths below.
-
-```md
-![Dashboard](public/screenshots/dashboard.png)
-![Projects](public/screenshots/projects.png)
-![Tasks](public/screenshots/tasks.png)
-![Team](public/screenshots/team.png)
-```
-
----
-
-## 🚀 Roadmap
-
-- [ ] JWT Authentication
-- [ ] Project CRUD
-- [ ] Task CRUD
-- [ ] Deployment
-- [ ] Dynamic dashboard
-- [ ] Advanced Kanban drag-and-drop
-- [ ] Full meeting experience
-- [ ] Email invitations
-- [ ] OTP verification
-- [ ] File attachments
-- [ ] Advanced analytics
-- [ ] Calendar view
-- [ ] AI task suggestions
-
----
-
-## 🧪 Testing Checklist
-
-- [ ] Signup
-- [ ] Login
-- [ ] Logout
-- [ ] Create project
-- [ ] Edit project
-- [ ] Delete project
-- [ ] Create task
-- [ ] Edit task
-- [ ] Delete task
-- [ ] Dashboard loads real data
-- [ ] Backend deployed
-- [ ] Frontend deployed
-- [ ] Team role management
-- [ ] Full meeting testing
-- [ ] Advanced notifications
-
----
-
-## 🚀 Deployment
-
-### Frontend: Vercel
-
-```txt
-https://flowsync-peach-five.vercel.app
-```
-
-### Backend: Render
-
-```txt
-https://flowsync-lc3f.onrender.com
-```
-
-### Database: MongoDB Atlas
-
-Used for storing:
-
-- Users
-- Projects
-- Tasks
-- Comments
-- Meetings
-
----
-
-## 👩‍💻 Author
-
-<div align="center">
-
-### Saumya Agrahari
-
-**B.Tech AI & ML Student | Full-Stack Developer | Project Builder**
-
-<p>
-  <a href="https://github.com/saumya3005">
-    <img src="https://img.shields.io/badge/GitHub-saumya3005-black?style=for-the-badge&logo=github" />
-  </a>
-  <a href="https://www.linkedin.com/in/saumya-agrahari-924900347">
-    <img src="https://img.shields.io/badge/LinkedIn-Saumya_Agrahari-blue?style=for-the-badge&logo=linkedin" />
-  </a>
-  <a href="mailto:saumyaagrahari262730@gmail.com">
-    <img src="https://img.shields.io/badge/Email-Contact-red?style=for-the-badge&logo=gmail&logoColor=white" />
-  </a>
-</p>
-
-</div>
-
----
-
-## 🤝 Contribution
-
-Contributions are welcome
-
-```bash
-git fork
-git checkout -b feature-name
-git commit -m "Add feature"
-git push origin feature-name
-```
-
-Then open a Pull Request..
-
-
-## 📜 License
-
-This project is licensed under the **MIT License**.
-
----
-
-<div align="center">
-
-## ⭐ Star this repository if you like FlowSync
-
-
-
-</div>
+This project is distributed under the MIT License. See [LICENSE](./LICENSE). The original project is credited above; retain this attribution when redistributing or presenting the work.
